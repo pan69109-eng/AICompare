@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" style="width: 420px; min-width: 420px;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=420">
+    <title>AI多平台对比助手</title>
+    <style>
+        html, body { width: 420px !important; min-width: 420px !important; }
+    </style>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="app">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>🤖 AI多平台对比助手</h1>
+            <p class="subtitle">同时提问，智能整合</p>
+        </header>
+
+        <!-- 配置检查 -->
+        <div id="configWarning" class="config-warning hidden">
+            <p>⚠️ 请先配置 mimo API Key</p>
+            <button id="openSettings" class="btn-link">去配置</button>
+        </div>
+
+        <!-- 输入区域 -->
+        <div class="input-section">
+            <textarea
+                id="questionInput"
+                placeholder="输入你的问题...&#10;例如：量子计算的最新进展是什么？"
+                rows="3"
+            ></textarea>
+        </div>
+
+        <!-- 平台选择 -->
+        <div class="platforms-section">
+            <h3>选择平台</h3>
+            <div class="platform-chips">
+                <label class="chip active" data-platform="chatgpt">
+                    <input type="checkbox" checked>
+                    <span class="chip-icon">🤖</span>
+                    <span>ChatGPT</span>
+                </label>
+                <label class="chip active" data-platform="gemini">
+                    <input type="checkbox" checked>
+                    <span class="chip-icon">✨</span>
+                    <span>Gemini</span>
+                </label>
+                <label class="chip active" data-platform="grok">
+                    <input type="checkbox" checked>
+                    <span class="chip-icon">⚡</span>
+                    <span>Grok</span>
+                </label>
+                <label class="chip active" data-platform="deepseek">
+                    <input type="checkbox" checked>
+                    <span class="chip-icon">🔍</span>
+                    <span>DeepSeek</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <button id="startBtn" class="btn-primary">
+            🚀 开始对比
+        </button>
+
+        <!-- 状态显示 -->
+        <div id="statusBar" class="status-bar hidden">
+            <div class="spinner"></div>
+            <span id="statusText">准备中...</span>
+        </div>
+
+        <!-- 进度显示 -->
+        <div id="progressSection" class="progress-section hidden">
+            <h3>查询进度</h3>
+            <div id="progressList" class="progress-list"></div>
+        </div>
+
+        <!-- 结果展示 -->
+        <div id="resultsSection" class="results-section hidden">
+            <h3>对比结果</h3>
+
+            <!-- 各平台回答 -->
+            <div id="platformResults" class="platform-results"></div>
+
+            <!-- 整合分析 -->
+            <div id="synthesisResult" class="synthesis-result hidden">
+                <h3>📊 整合分析报告</h3>
+                <div id="synthesisContent" class="content"></div>
+            </div>
+        </div>
+
+        <!-- 历史记录按钮 -->
+        <div class="footer">
+            <button id="historyBtn" class="btn-secondary">
+                📜 历史记录
+            </button>
+            <button id="settingsBtn" class="btn-secondary">
+                ⚙️ 设置
+            </button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

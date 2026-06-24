@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>生成插件图标</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { margin-bottom: 20px; }
+        .icon-preview {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .icon-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .icon-box canvas {
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        .btn:hover { background: #5a6fd6; }
+        .btn-success { background: #4caf50; }
+        .btn-success:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>🎨 生成插件图标</h1>
+    <p>点击下方按钮生成图标，然后右键保存到 <code>icons</code> 文件夹</p>
+
+    <div class="icon-preview">
+        <div class="icon-box">
+            <canvas id="canvas128" width="128" height="128"></canvas>
+            <p>icon128.png (128x128)</p>
+            <button class="btn btn-success" onclick="downloadIcon(128)">下载</button>
+        </div>
+        <div class="icon-box">
+            <canvas id="canvas48" width="48" height="48"></canvas>
+            <p>icon48.png (48x48)</p>
+            <button class="btn btn-success" onclick="downloadIcon(48)">下载</button>
+        </div>
+        <div class="icon-box">
+            <canvas id="canvas16" width="16" height="16"></canvas>
+            <p>icon16.png (16x16)</p>
+            <button class="btn btn-success" onclick="downloadIcon(16)">下载</button>
+        </div>
+    </div>
+
+    <button class="btn" onclick="generateAll()">重新生成所有图标</button>
+
+    <script>
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            const scale = size / 128;
+
+            // 背景渐变
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+
+            // 绘制圆角矩形背景
+            const radius = size * 0.2;
+            ctx.beginPath();
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(size - radius, 0);
+            ctx.quadraticCurveTo(size, 0, size, radius);
+            ctx.lineTo(size, size - radius);
+            ctx.quadraticCurveTo(size, size, size - radius, size);
+            ctx.lineTo(radius, size);
+            ctx.quadraticCurveTo(0, size, 0, size - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.closePath();
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // 绘制机器人图标
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.03;
+
+            // 头部
+            const headWidth = size * 0.5;
+            const headHeight = size * 0.35;
+            const headX = (size - headWidth) / 2;
+            const headY = size * 0.2;
+            const headRadius = size * 0.08;
+
+            ctx.beginPath();
+            ctx.moveTo(headX + headRadius, headY);
+            ctx.lineTo(headX + headWidth - headRadius, headY);
+            ctx.quadraticCurveTo(headX + headWidth, headY, headX + headWidth, headY + headRadius);
+            ctx.lineTo(headX + headWidth, headY + headHeight - headRadius);
+            ctx.quadraticCurveTo(headX + headWidth, headY + headHeight, headX + headWidth - headRadius, headY + headHeight);
+            ctx.lineTo(headX + headRadius, headY + headHeight);
+            ctx.quadraticCurveTo(headX, headY + headHeight, headX, headY + headHeight - headRadius);
+            ctx.lineTo(headX, headY + headRadius);
+            ctx.quadraticCurveTo(headX, headY, headX + headRadius, headY);
+            ctx.closePath();
+            ctx.fill();
+
+            // 眼睛
+            const eyeSize = size * 0.06;
+            const eyeY = headY + headHeight * 0.4;
+
+            ctx.fillStyle = '#667eea';
+            ctx.beginPath();
+            ctx.arc(headX + headWidth * 0.35, eyeY, eyeSize, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(headX + headWidth * 0.65, eyeY, eyeSize, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 天线
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.03;
+            ctx.lineCap = 'round';
+
+            const antennaX = size / 2;
+            const antennaY1 = headY;
+            const antennaY2 = headY - size * 0.1;
+
+            ctx.beginPath();
+            ctx.moveTo(antennaX, antennaY1);
+            ctx.lineTo(antennaX, antennaY2);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(antennaX, antennaY2, size * 0.04, 0, Math.PI * 2);
+            ctx.fillStyle = 'white';
+            ctx.fill();
+
+            // 身体
+            const bodyWidth = size * 0.4;
+            const bodyHeight = size * 0.25;
+            const bodyX = (size - bodyWidth) / 2;
+            const bodyY = headY + headHeight + size * 0.05;
+
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.moveTo(bodyX + headRadius, bodyY);
+            ctx.lineTo(bodyX + bodyWidth - headRadius, bodyY);
+            ctx.quadraticCurveTo(bodyX + bodyWidth, bodyY, bodyX + bodyWidth, bodyY + headRadius);
+            ctx.lineTo(bodyX + bodyWidth, bodyY + bodyHeight);
+            ctx.lineTo(bodyX, bodyY + bodyHeight);
+            ctx.lineTo(bodyX, bodyY + headRadius);
+            ctx.quadraticCurveTo(bodyX, bodyY, bodyX + headRadius, bodyY);
+            ctx.closePath();
+            ctx.fill();
+
+            // 手臂
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.04;
+
+            // 左臂
+            ctx.beginPath();
+            ctx.moveTo(bodyX, bodyY + bodyHeight * 0.3);
+            ctx.lineTo(bodyX - size * 0.1, bodyY + bodyHeight * 0.6);
+            ctx.stroke();
+
+            // 右臂
+            ctx.beginPath();
+            ctx.moveTo(bodyX + bodyWidth, bodyY + bodyHeight * 0.3);
+            ctx.lineTo(bodyX + bodyWidth + size * 0.1, bodyY + bodyHeight * 0.6);
+            ctx.stroke();
+
+            // "AI" 文字
+            if (size >= 48) {
+                ctx.fillStyle = '#667eea';
+                ctx.font = `bold ${size * 0.12}px Arial`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('AI', size / 2, bodyY + bodyHeight / 2);
+            }
+        }
+
+        function generateAll() {
+            const sizes = [128, 48, 16];
+            sizes.forEach(size => {
+                const canvas = document.getElementById(`canvas${size}`);
+                drawIcon(canvas, size);
+            });
+        }
+
+        function downloadIcon(size) {
+            const canvas = document.getElementById(`canvas${size}`);
+            const link = document.createElement('a');
+            link.download = `icon${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // 页面加载时生成图标
+        window.onload = generateAll;
+    </script>
+</body>
+</html>
